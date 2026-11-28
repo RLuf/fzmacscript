@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    name: Shell (bash -n + shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash -n
+        run: |
+          for f in pve-macos-legacy.sh install.sh linux/fzmacscript-remote.sh; do
+            echo "bash -n $f"; bash -n "$f"
+          done
+      - name: shellcheck
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck -S warning pve-macos-legacy.sh install.sh linux/fzmacscript-remote.sh tools/package.sh
+
+  python:
+    name: Python (testes unitários)
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ['3.9', '3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: unittest
+        run: python -m unittest discover -s tests -v
+      - name: config.plist versionado confere com o patch
+        run: |
+          cp opencore/config.plist.original-v21 /tmp/c.plist
+          python lib/oc_legacy_patch.py /tmp/c.plist
+          python - <<'EOF'
+          import plistlib
+          a = plistlib.load(open('/tmp/c.plist', 'rb'))
+          b = plistlib.load(open('opencore/config.plist', 'rb'))
+          assert a == b, 'opencore/config.plist desatualizado: regenere com lib/oc_legacy_patch.py'
+          print('ok')
+          EOF
+
+  powershell:
+    name: PowerShell (PSScriptAnalyzer)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $r = Invoke-ScriptAnalyzer -Path windows/fzmacscript.ps1 -Severity Error,Warning -ExcludeRule PSAvoidUsingWriteHost
+          $r | Format-Table -AutoSize
+          if ($r) { exit 1 }
+      - name: Parse / Get-Help
+        shell: pwsh
+        run: |
+          $tokens = $null; $errs = $null
+          $null = [System.Management.Automation.Language.Parser]::ParseFile("$PWD/windows/fzmacscript.ps1", [ref]$tokens, [ref]$errs)
+          if ($errs) { $errs; exit 1 }
+          Get-Help ./windows/fzmacscript.ps1 -Examples
+
+  package:
+    name: Empacotar (teste)
+    runs-on: ubuntu-latest
+    needs: [shell, python, powershell]
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: ./tools/package.sh "ci-${GITHUB_SHA::7}"
+      # o build acima é o teste; o upload é só conveniência e falha quando a cota
+      # de armazenamento de artefatos da conta lota ("Artifact storage quota has been hit")
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: fzmacscript-ci
+          path: dist/*
+          retention-days: 7

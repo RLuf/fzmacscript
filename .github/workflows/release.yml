@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da versão estável (vN.NN); o GitHub cria a tag no commit escolhido'
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag no formato vN.NN
+        run: echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]{2}$' || { echo "tag '$TAG' fora do formato vN.NN" >&2; exit 1; }
+
+      - name: Testes
+        run: |
+          bash -n pve-macos-legacy.sh install.sh linux/fzmacscript-remote.sh tools/package.sh
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck -S warning pve-macos-legacy.sh install.sh linux/fzmacscript-remote.sh tools/package.sh
+          python3 -m unittest discover -s tests -v
+          cp opencore/config.plist.original-v21 /tmp/c.plist
+          python3 lib/oc_legacy_patch.py /tmp/c.plist >/dev/null
+          python3 -c "import plistlib; assert plistlib.load(open('/tmp/c.plist','rb')) == plistlib.load(open('opencore/config.plist','rb')), 'opencore/config.plist desatualizado'"
+
+      - name: Empacotar
+        run: ./tools/package.sh "${TAG}"
+
+      - name: Notas da versão (do CHANGELOG)
+        run: |
+          VER="${TAG#v}"
+          awk -v v="$VER" '
+            index($0, "## [" v "]") == 1 {on=1; next}
+            on && /^## \[/ {exit}
+            on {print}
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "CHANGELOG sem entrada para $VER" >&2; exit 1; fi
+          cat notes.md
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" \
+            --title "fzmacscript $TAG" \
+            --notes-file notes.md

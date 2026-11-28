@@ -1,0 +1,22 @@
+# historico local - nunca versionar
+archived/
+archive/
+arquivado*/
+historico/
+histórico/
+_archive*/
+
+# segredos locais
+.env
+*.key
+
+# imagens grandes
+*.iso
+*.img
+*.dmg
+*.ppm
+dist/
+
+# python
+__pycache__/
+*.pyc
