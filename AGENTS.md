@@ -35,6 +35,7 @@ Projeto **fzmacscript**: cria no Proxmox VE uma VM para instalar Mac OS X legado
 - Clique sintético via QMP `input-send-event` não aciona botões do instalador; teste de GUI fica com o humano via noVNC.
 
 ## Workflow git
+- Antes de qualquer mudança: criar no GitHub o ramo de backup do estado atual (`backup/AAAA-MM-DD-contexto`) e trabalhar em ramo de versão. A `main` do repositório público só muda por pull request com o merge do mantenedor.
 - Commits convencionais (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`).
 - Versões estáveis: tag anotada `vN.NN`, CHANGELOG atualizado (a release falha sem entrada da versão) e teste real feito antes.
 - Atualizar README.md + README.pt-BR.md, CHANGELOG.md e este arquivo a cada mudança relevante.
