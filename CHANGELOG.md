@@ -6,7 +6,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: 
 
 ### Changed
 - `AGENTS.md` no longer asks for pull request reviews from Jules, GitHub Copilot and Gemini Code Assist.
-- `AGENTS.md`: a backup branch and a version branch before any change; `main` of the public repository changes only through a pull request merged by the maintainer.
+- `AGENTS.md`: one branch per release version (`release/vN.NN`), kept as history, versioning and backup; `main` changes only through a pull request.
 
 ### Fixed
 - HOWTO (pt-BR e English): o passo manual do `ignore_msrs` sobrescrevia o `/etc/modprobe.d/kvm.conf`; agora troca só a linha do `ignore_msrs` e guarda `kvm.conf.bak`, como o script.
