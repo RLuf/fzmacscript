@@ -1,6 +1,6 @@
 {
   "title": "fzmacscript: legacy Mac OS X on Proxmox VE",
-  "description": "<p>Interactive script by Roger Luft that creates a Proxmox VE virtual machine ready to install Mac OS X 10.6 Snow Leopard or 10.7 Lion from the retail DVD, booting through OpenCore in legacy mode.</p><p>KVM-Opencore is downloaded at run time and patched into legacy mode. Full credits: README.md.</p>",
+  "description": "<p>Interactive script by Roger Luft that creates a Proxmox VE virtual machine ready to install Mac OS X 10.6 Snow Leopard or 10.7 Lion from the retail DVD, booting through OpenCore in legacy mode.</p><p>KVM-Opencore by thenickdude (GPL-3.0) is downloaded at run time and patched into legacy mode; the opencore folder keeps its v21 config.plist, original and patched. Full credits: README.md.</p>",
   "upload_type": "software",
   "access_right": "open",
   "license": "gpl-2.0-only",
@@ -23,7 +23,7 @@
   "related_identifiers": [
     {
       "identifier": "https://github.com/thenickdude/KVM-Opencore",
-      "relation": "references",
+      "relation": "isDerivedFrom",
       "resource_type": "software"
     },
     {

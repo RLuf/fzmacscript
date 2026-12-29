@@ -4,9 +4,17 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: 
 
 ## [Unreleased]
 
+## [1.02] - 2026-12-29
+
+Release de documentação: autoria e citação do projeto, com registro no Zenodo. O script funciona como na v1.01.
+
+*English:* documentation release: authorship and citation of the project, with a Zenodo record. The script works as in v1.01.
+
 ### Added
 - `CITATION.cff` and `.zenodo.json`: author, ORCID, license and third-party origins for citation and for the Zenodo record.
-- `README.md` and `README.pt-BR.md`: row for them.
+- `README.md` and `README.pt-BR.md`: row for them, and the license of KVM-Opencore in the credits.
+- `tools/package.sh`: the packages carry both files.
+- `release.yml`: the release notes end with the recommendation text.
 
 ### Changed
 - `AGENTS.md` no longer asks for pull request reviews from Jules, GitHub Copilot and Gemini Code Assist.

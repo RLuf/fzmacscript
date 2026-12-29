@@ -7,7 +7,7 @@
 [![Mac OS X 10.6 / 10.7](https://img.shields.io/badge/Mac%20OS%20X-10.6%20Snow%20Leopard%20%C2%B7%2010.7%20Lion-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/fzmacscript)
 [![Testado no Proxmox VE 9.2.2](https://img.shields.io/badge/Proxmox%20VE-9.2.2%20%C2%B7%20QEMU%2011.0-E57000?style=flat-square&logo=proxmox&logoColor=white)](https://github.com/RLuf/fzmacscript)
 [![Boot KVM-Opencore](https://img.shields.io/badge/Boot-KVM--Opencore%20(modo%20legado)-2ea043?style=flat-square)](https://github.com/thenickdude/KVM-Opencore)
-[![Versão v1.01](https://img.shields.io/badge/Vers%C3%A3o-v1.01-6f42c1?style=flat-square)](CHANGELOG.md)
+[![Versão v1.02](https://img.shields.io/badge/Vers%C3%A3o-v1.02-6f42c1?style=flat-square)](CHANGELOG.md)
 [![CI](https://img.shields.io/badge/CI-bash%20%C2%B7%20shellcheck%20%C2%B7%20unittest%20%C2%B7%20PSScriptAnalyzer-555555?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/RLuf/fzmacscript/actions/workflows/ci.yml)
 [![Licença GPL-2.0](https://img.shields.io/badge/Licen%C3%A7a-GPL--2.0-0969da?style=flat-square)](LICENSE)
 
@@ -45,7 +45,7 @@ O **fzmacscript** empacota todo o procedimento manual do [HOWTO](HOWTO-macos-sno
 | **Bootloader** | Última release do [thenickdude/KVM-Opencore](https://github.com/thenickdude/KVM-Opencore), ajustada para o modo legado |
 | **Storages dos discos** | `lvm`, `lvmthin`, `zfs`, `dir`. Ceph/RBD não, porque o instalador é gravado direto no caminho local do volume |
 | **Launchers** | Linux/macOS (`ssh`/`scp`) e Windows 10/11 (OpenSSH nativo, PowerShell) |
-| **Versão atual** | v1.01 (veja o [`CHANGELOG.md`](CHANGELOG.md)) |
+| **Versão atual** | v1.02 (veja o [`CHANGELOG.md`](CHANGELOG.md)) |
 
 ---
 
@@ -246,6 +246,6 @@ O [**RLuf/hackintosh-radeon-610m-sequoia**](https://github.com/RLuf/hackintosh-r
 ## Créditos e Licenças
 
 - **fzmacscript**: Roger Luft. Licença [GPL-2.0](LICENSE).
-- [**thenickdude/KVM-Opencore**](https://github.com/thenickdude/KVM-Opencore): imagem OpenCore para KVM/Proxmox, baixada na hora e ajustada para o modo legado.
+- [**thenickdude/KVM-Opencore**](https://github.com/thenickdude/KVM-Opencore): imagem OpenCore para KVM/Proxmox, baixada na hora e ajustada para o modo legado (GPL-3.0). A pasta [`opencore/`](opencore/) guarda o `config.plist` da v21, original e ajustado.
 - [**acidanthera/OpenCorePkg**](https://github.com/acidanthera/OpenCorePkg): OpenCore ([referência de configuração](https://github.com/acidanthera/OpenCorePkg/blob/master/Docs/Configuration.pdf)).
 - [**kholia/OSX-KVM**](https://github.com/kholia/OSX-KVM): referência dos argumentos de QEMU.

@@ -1,8 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
 cff-version: 1.2.0
 message: If you use this software, please cite it using the metadata from this file.
 type: software
 title: 'fzmacscript: legacy Mac OS X on Proxmox VE'
-abstract: 'Interactive script by Roger Luft that creates a Proxmox VE virtual machine ready to install Mac OS X 10.6 Snow Leopard or 10.7 Lion from the retail DVD, booting through OpenCore in legacy mode. KVM-Opencore is downloaded at run time and patched into legacy mode. Full credits: README.md.'
+abstract: 'Interactive script by Roger Luft that creates a Proxmox VE virtual machine ready to install Mac OS X 10.6 Snow Leopard or 10.7 Lion from the retail DVD, booting through OpenCore in legacy mode. KVM-Opencore by thenickdude (GPL-3.0) is downloaded at run time and patched into legacy mode; the opencore folder keeps its v21 config.plist, original and patched. Full credits: README.md.'
 authors:
 - given-names: Roger
   family-names: Luft
@@ -25,7 +27,8 @@ references:
   authors:
   - name: thenickdude
   repository-code: https://github.com/thenickdude/KVM-Opencore
-  notes: OpenCore image, downloaded at run time and patched into legacy mode.
+  license: GPL-3.0-only
+  notes: OpenCore image, downloaded at run time and patched into legacy mode; the opencore folder keeps its v21 config.plist, original and patched.
 - type: software
   title: OpenCorePkg
   authors:

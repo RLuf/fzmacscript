@@ -15,7 +15,7 @@ rm -rf "$DIST"; mkdir -p "$DIST"
 
 COMMON=(pve-macos-legacy.sh install.sh urls.conf lib/apm_hfs.py lib/oc_legacy_patch.py
         opencore HOWTO-macos-snow-leopard-proxmox.md HOWTO-macos-snow-leopard-proxmox.en.md
-        README.md README.pt-BR.md CHANGELOG.md LICENSE)
+        README.md README.pt-BR.md CHANGELOG.md CITATION.cff .zenodo.json LICENSE)
 
 # Linux
 L="$STAGE/fzmacscript-$VER"
