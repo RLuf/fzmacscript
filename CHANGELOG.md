@@ -4,6 +4,10 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: 
 
 ## [Unreleased]
 
+### Added
+- `CITATION.cff` and `.zenodo.json`: author, ORCID, license and third-party origins for citation and for the Zenodo record.
+- `README.md` and `README.pt-BR.md`: row for them.
+
 ### Changed
 - `AGENTS.md` no longer asks for pull request reviews from Jules, GitHub Copilot and Gemini Code Assist.
 - `AGENTS.md`: one branch per release version (`release/vN.NN`), kept as history, versioning and backup; `main` changes only through a pull request.

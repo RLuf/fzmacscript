@@ -228,6 +228,7 @@ A tabela completa está no [HOWTO](HOWTO-macos-snow-leopard-proxmox.md#9-problem
 | [`docs/PROMPT-GUI.md`](docs/PROMPT-GUI.md) | Prompt para a futura GUI multiplataforma orientada a agentes/IA |
 | [`HOWTO-macos-snow-leopard-proxmox.md`](HOWTO-macos-snow-leopard-proxmox.md) · [`HOWTO-macos-snow-leopard-proxmox.en.md`](HOWTO-macos-snow-leopard-proxmox.en.md) | Passo a passo manual, no original em pt-BR (artigo para o Viva o Linux) e em inglês |
 | [`CHANGELOG.md`](CHANGELOG.md) | Notas de versão |
+| [`CITATION.cff`](CITATION.cff) · [`.zenodo.json`](.zenodo.json) | Como citar o projeto: autor, ORCID, licença e origens; dados do registro no Zenodo |
 | [`AGENTS.md`](AGENTS.md) | Notas para quem contribui e para agentes de código |
 
 ### CI e Releases

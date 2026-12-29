@@ -228,6 +228,7 @@ The full table is in the [HOWTO](HOWTO-macos-snow-leopard-proxmox.en.md#9-proble
 | [`docs/PROMPT-GUI.md`](docs/PROMPT-GUI.md) | Prompt for the planned agent/AI-oriented cross-platform GUI (pt-BR) |
 | [`HOWTO-macos-snow-leopard-proxmox.en.md`](HOWTO-macos-snow-leopard-proxmox.en.md) · [`HOWTO-macos-snow-leopard-proxmox.md`](HOWTO-macos-snow-leopard-proxmox.md) | Step-by-step manual procedure, in English and in the original pt-BR (article for Viva o Linux) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release notes |
+| [`CITATION.cff`](CITATION.cff) · [`.zenodo.json`](.zenodo.json) | How to cite the project: author, ORCID, license and origins; data of the Zenodo record |
 | [`AGENTS.md`](AGENTS.md) | Notes for contributors and coding agents (pt-BR) |
 
 ### CI & Releases
