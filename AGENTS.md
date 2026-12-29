@@ -39,5 +39,6 @@ Projeto **fzmacscript**: cria no Proxmox VE uma VM para instalar Mac OS X legado
 - Commits convencionais (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`).
 - Versões estáveis: tag anotada `vN.NN`, CHANGELOG atualizado (a release falha sem entrada da versão) e teste real feito antes.
 - Atualizar README.md + README.pt-BR.md, CHANGELOG.md e este arquivo a cada mudança relevante.
+- Mudou autor, licença ou projeto de terceiros nos créditos do README: mudar também `CITATION.cff` e `.zenodo.json`. O Zenodo arquiva cada release com os dados do `.zenodo.json` e gera um DOI permanente.
 - Nunca versionar `archived/`, `historico/`, `dist/`, imagens (.iso/.img/.dmg) nem segredos. Tokens só via `gh auth` ou variável de ambiente.
 - Release também por disparo manual do workflow `Release` (Actions → Release → Run workflow, campo `tag` = `vN.NN`): o GitHub cria a tag no commit da `main` e publica.

@@ -7,7 +7,7 @@
 [![Mac OS X 10.6 / 10.7](https://img.shields.io/badge/Mac%20OS%20X-10.6%20Snow%20Leopard%20%C2%B7%2010.7%20Lion-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/fzmacscript)
 [![Tested on Proxmox VE 9.2.2](https://img.shields.io/badge/Proxmox%20VE-9.2.2%20%C2%B7%20QEMU%2011.0-E57000?style=flat-square&logo=proxmox&logoColor=white)](https://github.com/RLuf/fzmacscript)
 [![Bootloader KVM-Opencore](https://img.shields.io/badge/Boot-KVM--Opencore%20(legacy%20mode)-2ea043?style=flat-square)](https://github.com/thenickdude/KVM-Opencore)
-[![Version v1.01](https://img.shields.io/badge/Version-v1.01-6f42c1?style=flat-square)](CHANGELOG.md)
+[![Version v1.02](https://img.shields.io/badge/Version-v1.02-6f42c1?style=flat-square)](CHANGELOG.md)
 [![CI](https://img.shields.io/badge/CI-bash%20%C2%B7%20shellcheck%20%C2%B7%20unittest%20%C2%B7%20PSScriptAnalyzer-555555?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/RLuf/fzmacscript/actions/workflows/ci.yml)
 [![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-0969da?style=flat-square)](LICENSE)
 
@@ -45,7 +45,7 @@ Most macOS-on-Proxmox guides target Catalina and newer. Mac OS X 10.6 Snow Leopa
 | **Bootloader** | Latest [thenickdude/KVM-Opencore](https://github.com/thenickdude/KVM-Opencore) release, patched into legacy mode |
 | **Disk storages** | `lvm`, `lvmthin`, `zfs`, `dir`. Not Ceph/RBD: the installer is written straight to the volume's local path |
 | **Launchers** | Linux/macOS (`ssh`/`scp`) and Windows 10/11 (built-in OpenSSH, PowerShell) |
-| **Current version** | v1.01 (see [`CHANGELOG.md`](CHANGELOG.md)) |
+| **Current version** | v1.02 (see [`CHANGELOG.md`](CHANGELOG.md)) |
 
 ---
 
@@ -246,6 +246,6 @@ CI runs `bash -n` and `shellcheck` on the shell scripts, the Python unit tests o
 ## Credits & Licenses
 
 - **fzmacscript**: Roger Luft. Licensed under the [GPL-2.0](LICENSE).
-- [**thenickdude/KVM-Opencore**](https://github.com/thenickdude/KVM-Opencore): OpenCore image for KVM/Proxmox, downloaded at run time and patched into legacy mode.
+- [**thenickdude/KVM-Opencore**](https://github.com/thenickdude/KVM-Opencore): OpenCore image for KVM/Proxmox, downloaded at run time and patched into legacy mode (GPL-3.0). [`opencore/`](opencore/) keeps its v21 `config.plist`, original and patched.
 - [**acidanthera/OpenCorePkg**](https://github.com/acidanthera/OpenCorePkg): OpenCore ([Configuration reference](https://github.com/acidanthera/OpenCorePkg/blob/master/Docs/Configuration.pdf)).
 - [**kholia/OSX-KVM**](https://github.com/kholia/OSX-KVM): reference for the QEMU arguments.
