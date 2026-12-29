@@ -10,6 +10,7 @@
 [![Version v1.02](https://img.shields.io/badge/Version-v1.02-6f42c1?style=flat-square)](CHANGELOG.md)
 [![CI](https://img.shields.io/badge/CI-bash%20%C2%B7%20shellcheck%20%C2%B7%20unittest%20%C2%B7%20PSScriptAnalyzer-555555?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/RLuf/fzmacscript/actions/workflows/ci.yml)
 [![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-0969da?style=flat-square)](LICENSE)
+[![DOI 10.5281/zenodo.25739003](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25739003-0969da?style=flat-square)](https://doi.org/10.5281/zenodo.25739003)
 
 🌐 **English** · [Português (Brasil)](README.pt-BR.md)
 
@@ -228,7 +229,7 @@ The full table is in the [HOWTO](HOWTO-macos-snow-leopard-proxmox.en.md#9-proble
 | [`docs/PROMPT-GUI.md`](docs/PROMPT-GUI.md) | Prompt for the planned agent/AI-oriented cross-platform GUI (pt-BR) |
 | [`HOWTO-macos-snow-leopard-proxmox.en.md`](HOWTO-macos-snow-leopard-proxmox.en.md) · [`HOWTO-macos-snow-leopard-proxmox.md`](HOWTO-macos-snow-leopard-proxmox.md) | Step-by-step manual procedure, in English and in the original pt-BR (article for Viva o Linux) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release notes |
-| [`CITATION.cff`](CITATION.cff) · [`.zenodo.json`](.zenodo.json) | How to cite the project: author, ORCID, license and origins; data of the Zenodo record |
+| [`CITATION.cff`](CITATION.cff) · [`.zenodo.json`](.zenodo.json) | How to cite the project: author, ORCID, license and origins; data of the Zenodo record. DOI for all versions: [10.5281/zenodo.25739003](https://doi.org/10.5281/zenodo.25739003) |
 | [`AGENTS.md`](AGENTS.md) | Notes for contributors and coding agents (pt-BR) |
 
 ### CI & Releases
