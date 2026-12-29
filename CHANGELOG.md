@@ -4,6 +4,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: 
 
 ## [Unreleased]
 
+### Added
+- `CITATION.cff`, `README.md` and `README.pt-BR.md`: DOI of the Zenodo record, `10.5281/zenodo.25739003`, valid for all versions.
+
 ## [1.02] - 2026-12-29
 
 Release de documentação: autoria e citação do projeto, com registro no Zenodo. O script funciona como na v1.01.
